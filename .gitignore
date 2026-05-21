@@ -1,0 +1,18 @@
+# Build artifacts
+build/
+Move.lock
+
+# Local environment / secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Deployment outputs (these contain mainnet object IDs; commit them
+# *only* after a successful publish, so set this to ! once you have them)
+deployment-*.json
+
+# Editor noise
+.DS_Store
+.vscode/
+.idea/
+*.swp

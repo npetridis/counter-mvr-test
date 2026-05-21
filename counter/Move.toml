@@ -1,0 +1,23 @@
+[package]
+name = "counter"
+version = "0.0.1"
+edition = "2024.beta"
+
+# Authors and license get embedded into the on-chain bytecode metadata; harmless
+# for a rehearsal but worth keeping accurate so the published package looks
+# intentional on Suivision / Suiscan.
+authors = ["Nikos <@tokenfactory>"]
+license = "Apache-2.0"
+
+[dependencies]
+# Pin to the mainnet framework rev so a future framework break on `main` does
+# not invalidate a reproducible build of *this* commit. `framework/mainnet` is
+# the canonical branch for mainnet deployments; switch to `framework/testnet`
+# only if you do the optional testnet dry-run from a sibling Move.toml.
+Sui = { git = "https://github.com/MystenLabs/sui.git", subdir = "crates/sui-framework/packages/sui-framework", rev = "framework/mainnet" }
+
+[addresses]
+# `0x0` means "the package address will be assigned at publish time". After
+# the first publish, the scripts replace this with the actual mainnet package
+# ID so subsequent upgrades stay consistent.
+counter = "0x0"

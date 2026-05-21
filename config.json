@@ -1,0 +1,54 @@
+{
+  "_comment": "Rehearsal config for @tokenfactory/hello MVR registration. Generated 2026-05-21. The playbook scripts (from sui-mvr-linking-playbook.md) read these values via process.env or fs.readFileSync. Do not commit secrets here — secrets live in .env.",
+
+  "network": "mainnet",
+
+  "package": {
+    "name": "counter",
+    "rootDir": "./counter",
+    "namedAddress": "counter",
+    "description": "Rehearsal package for MVR registration scripts. Canonical Counter example from MystenLabs/sui, vendored verbatim. Not for production use."
+  },
+
+  "deployer": {
+    "address": "0x4ad3bce3e3b2e4ebac53caccb277750a89d47a55d981e80fac1e57efc641fbdd",
+    "_keyHint": "use sui CLI active address; passphrase via SUI_KEYSTORE_PASSPHRASE or use ed25519 keypair from SUI_DEPLOYER_KEY"
+  },
+
+  "custodyAddress": "0x4ad3bce3e3b2e4ebac53caccb277750a89d47a55d981e80fac1e57efc641fbdd",
+  "_custodyComment": "Where UpgradeCap, PackageInfo, and AppCap end up. For a rehearsal, same as deployer is fine. For Securitize, this should be a multisig.",
+
+  "suins": {
+    "name": "tokenfactory.sui",
+    "nftObjectId": "0xb051a12e26fc97913d8ea91f1cba1b109a36757cf5534de5931314481f0954ef",
+    "expirationTimestampMs": "1810205826886",
+    "registryPackageId": "0xd22b24490e0bae52676651b4f56660a5ff8022a2576e0089f79b3c88d44e08f0"
+  },
+
+  "mvr": {
+    "appName": "hello",
+    "fullName": "@tokenfactory/hello",
+    "_irreversibilityWarning": "assign_package binds @tokenfactory/hello -> PackageInfo PERMANENTLY. Do not rerun assign_package with this app name."
+  },
+
+  "metadata": {
+    "description": "Rehearsal package for testing the MVR registration scripts. Source: canonical Counter example from MystenLabs/sui. Not a production project.",
+    "icon_url": "https://placehold.co/256x256/0%20F8B/FFFFFF/svg?text=hello",
+    "documentation_url": "https://github.com/<YOUR_GH_USER>/counter-mvr-test#readme",
+    "homepage_url": "https://github.com/<YOUR_GH_USER>/counter-mvr-test",
+    "contact": "nikos@tokenfactory.sui"
+  },
+
+  "gitVersioning": {
+    "_comment": "Set after pushing the first commit. The git_versioning::set call in Phase 4 pins (repository_url, branch, path, sha) so source verification works on Suiscan/Suivision.",
+    "repository_url": "https://github.com/<YOUR_GH_USER>/counter-mvr-test",
+    "branch": "main",
+    "path": "counter",
+    "sha": "<FILL_IN_AFTER_FIRST_COMMIT>"
+  },
+
+  "rpc": {
+    "mainnet": "https://fullnode.mainnet.sui.io:443",
+    "testnet": "https://fullnode.testnet.sui.io:443"
+  }
+}
